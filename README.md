@@ -7,6 +7,7 @@
 [![Python](https://img.shields.io/badge/PYTHON-3776AB?style=for-the-badge&logo=python&logoColor=white)](./Bots_IA901.py)
 [![Streamlit](https://img.shields.io/badge/STREAMLIT-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://streamlit.io/)
 [![IA](https://img.shields.io/badge/INTELIG%C3%8ANCIA_ARTIFICIAL-214E55?style=for-the-badge)](#visão-geral)
+[![Demonstração](https://img.shields.io/badge/ABRIR-DEMONSTRA%C3%87%C3%83O-176B59?style=for-the-badge&logo=vercel&logoColor=white)](https://bot-supervisor-ti.vercel.app/)
 [![Código](https://img.shields.io/badge/C%C3%93DIGO-NullSpecterK-202832?style=for-the-badge&logo=github&logoColor=white)](https://github.com/NullSpecterK/azure-ai-foundry-lab)
 
 **Protótipo de estudo para organizar relatos de suporte e apoiar a triagem.**
@@ -22,6 +23,10 @@
 **Etapa:** Protótipo de estudo · IA901
 
 ## Visão geral
+
+**Demonstração publicada:** [bot-supervisor-ti.vercel.app](https://bot-supervisor-ti.vercel.app/)
+
+Este protótipo está disponível também como demonstração web. As credenciais do provedor não são incluídas no repositório; recursos que dependem do serviço de IA podem variar conforme a configuração ativa.
 
 Aplicação Streamlit que apresenta um assistente para triagem de problemas de TI. A pessoa descreve a dificuldade e o fluxo usa um modelo de IA para organizar a solicitação e apoiar a abertura de chamados com prioridade e departamento.
 
