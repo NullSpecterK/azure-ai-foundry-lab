@@ -1,8 +1,7 @@
 # Bot Supervisor de TI — IA901
 
-**Autor:** Kaiky Yoshio Ono Marins  
-**Portfólio:** [kaikysec.vercel.app](https://kaikysec.vercel.app/)  
-**Categoria:** Python · Streamlit · Help Desk · IA  
+**GitHub:** [NullSpecterK](https://github.com/NullSpecterK)
+**Categoria:** Python · Streamlit · Help Desk · IA
 **Status:** Projeto de estudo
 
 ## Visão geral
@@ -44,5 +43,3 @@ As credenciais do provedor devem ser configuradas por variáveis de ambiente ou 
 - Criação de uma interface conversacional para um fluxo de suporte.
 - Estruturação de informações de chamados.
 - Integração de uma aplicação Python com um serviço de IA.
-
-© 2026 Kaiky Yoshio Ono Marins.
