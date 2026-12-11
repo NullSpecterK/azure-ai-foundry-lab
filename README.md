@@ -1,8 +1,25 @@
-# Bot Supervisor de TI — IA901
+<div align="center">
 
-**GitHub:** [NullSpecterK](https://github.com/NullSpecterK)
+<img src="assets/readme-banner.svg" alt="Bot Supervisor de TI — triagem de suporte com Python e IA" width="100%">
+
+# Bot Supervisor de TI
+
+[![Python](https://img.shields.io/badge/PYTHON-3776AB?style=for-the-badge&logo=python&logoColor=white)](./Bots_IA901.py)
+[![Streamlit](https://img.shields.io/badge/STREAMLIT-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://streamlit.io/)
+[![IA](https://img.shields.io/badge/INTELIG%C3%8ANCIA_ARTIFICIAL-214E55?style=for-the-badge)](#visão-geral)
+[![Código](https://img.shields.io/badge/C%C3%93DIGO-NullSpecterK-202832?style=for-the-badge&logo=github&logoColor=white)](https://github.com/NullSpecterK/azure-ai-foundry-lab)
+
+**Protótipo de estudo para organizar relatos de suporte e apoiar a triagem.**
+
+</div>
+
+## Navegação
+
+[Visão geral](#visão-geral) · [Recursos](#recursos-identificados) · [Tecnologias](#tecnologias) · [Executar](#como-executar) · [Segurança](#segurança-e-limitações)
+
 **Categoria:** Python · Streamlit · Help Desk · IA
-**Status:** Projeto de estudo
+
+**Etapa:** Protótipo de estudo · IA901
 
 ## Visão geral
 

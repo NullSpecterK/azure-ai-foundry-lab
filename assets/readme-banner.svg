@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="240" viewBox="0 0 1200 240" role="img" aria-labelledby="title desc">
+  <title id="title">Bot Supervisor de TI</title><desc id="desc">Banner em tons escuros de azul e ciano para um protótipo de triagem de suporte técnico.</desc>
+  <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0B1420"/><stop offset="1" stop-color="#0B2630"/></linearGradient><linearGradient id="accent"><stop stop-color="#53D8FB"/><stop offset="1" stop-color="#3BE8AE"/></linearGradient></defs>
+  <rect width="1200" height="240" rx="18" fill="url(#bg)"/><rect x="1" y="1" width="1198" height="238" rx="17" fill="none" stroke="#285366"/>
+  <text x="60" y="72" fill="#53D8FB" font-family="Consolas,monospace" font-size="16">HELP DESK · AI ASSISTED TRIAGE</text><text x="58" y="130" fill="#F1FAFF" font-family="Arial,sans-serif" font-weight="700" font-size="42">Bot Supervisor de TI</text><text x="60" y="165" fill="#BDCED7" font-family="Arial,sans-serif" font-size="18">Um protótipo Python para estruturar solicitações de suporte</text>
+  <g transform="translate(945 58)" fill="none" stroke="url(#accent)" stroke-width="4"><rect x="0" y="0" width="176" height="110" rx="18"/><path d="M34 39h108M34 59h77M34 79h93" stroke-linecap="round"/><circle cx="140" cy="139" r="19" fill="#0B2630"/><path d="M130 139h20m-10-10v20"/></g>
+  <path d="M60 210h1080" stroke="url(#accent)" stroke-width="3"/>
+</svg>
