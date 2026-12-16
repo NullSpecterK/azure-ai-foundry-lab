@@ -1,3 +1,5 @@
+from os import getenv
+
 import streamlit as st
 import json
 import pandas as pd
@@ -38,16 +40,15 @@ if "messages" not in st.session_state:
 # 💡 DICA PARA A AULA 2: O Endpoint Inteligente
 # Note que o endereço termina com '/openai/v1'. Isso avisa aos servidores da 
 # Microsoft que vamos conversar no padrão universal, dispensando o 'api_version'.
-endpoint = "https://marcelomaffeis-05082026-resource.services.ai.azure.com/openai/v1"
-deployment_name = "gpt-5.4-mini"
+endpoint = getenv("AZURE_OPENAI_BASE_URL")
+deployment_name = getenv("AZURE_OPENAI_DEPLOYMENT", "gpt-5.4-mini")
+api_key = getenv("AZURE_OPENAI_API_KEY")
 
-# 💡 DICA PARA A AULA 3: Segurança de Credenciais
-# Em um ambiente real, nunca deixamos a chave exposta no código.
-# O Streamlit oferece o st.secrets para gerenciar isso com segurança.
-client = OpenAI(
-    base_url=endpoint,
-    api_key="6t2pTNsmNafDyo53MDAFIrvvQRBZXP7dLcr5j3TLxMS34LQVq3ZUJQQJ99CHACHYHv6XJ3w3AAAAACOGT7os" # Recomende aos alunos usar: st.secrets["AZURE_API_KEY"]
-)
+if not endpoint or not api_key:
+    st.info("Configure AZURE_OPENAI_BASE_URL e AZURE_OPENAI_API_KEY no ambiente para usar o assistente.")
+    st.stop()
+
+client = OpenAI(base_url=endpoint, api_key=api_key)
 
 # Definição da Ferramenta para o modelo (Function Calling)
 ferramentas = [
