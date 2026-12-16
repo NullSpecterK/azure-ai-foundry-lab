@@ -51,10 +51,11 @@ Solicitações de suporte chegam com descrições diferentes e, muitas vezes, se
 
 ## Como executar
 
-1. Crie um ambiente virtual Python.
-2. Instale as dependências de `requirements.txt`.
-3. Configure localmente o endpoint, o deployment e as credenciais exigidas pelo ambiente de IA.
-4. Execute `streamlit run Bots_IA901.py`.
+1. Instale `streamlit`, `openai` e `pandas` em um ambiente Python.
+2. Configure `AZURE_OPENAI_BASE_URL` e `AZURE_OPENAI_API_KEY` como variáveis de ambiente. Se o nome do deployment no Azure for diferente, configure também `AZURE_OPENAI_DEPLOYMENT`.
+3. Rode `streamlit run Bots_IA901.py`.
+
+Não coloque credenciais no código ou em commits. Sem as variáveis obrigatórias, o app mostra um aviso de configuração e não tenta chamar o serviço.
 
 ## Segurança e limitações
 
