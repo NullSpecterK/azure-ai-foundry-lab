@@ -28,7 +28,7 @@
 
 Este protótipo está disponível também como demonstração web. As credenciais do provedor não são incluídas no repositório; recursos que dependem do serviço de IA podem variar conforme a configuração ativa.
 
-Aplicação Streamlit que apresenta um assistente para triagem de problemas de TI. A pessoa descreve a dificuldade e o fluxo usa um modelo de IA para organizar a solicitação e apoiar a abertura de chamados com prioridade e departamento.
+Aplicação Streamlit que apresenta um assistente para triagem de problemas de TI. A pessoa descreve a dificuldade e o fluxo usa um modelo de IA para organizar a solicitação e apoiar a simulação local de chamados com prioridade e departamento.
 
 ## Problema e proposta
 
@@ -37,7 +37,7 @@ Solicitações de suporte chegam com descrições diferentes e, muitas vezes, se
 ## Recursos identificados
 
 - Interface de chat para relatar problemas.
-- Fluxo de abertura de chamados.
+- Fluxo de simulação local de chamados.
 - Classificação de prioridade e departamento.
 - Histórico de conversa na interface.
 - Painel com informações de uso do modelo.
