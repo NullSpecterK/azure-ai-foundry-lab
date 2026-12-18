@@ -28,7 +28,7 @@
 
 Este protótipo está disponível também como demonstração web. As credenciais do provedor não são incluídas no repositório; recursos que dependem do serviço de IA podem variar conforme a configuração ativa.
 
-Aplicação Streamlit que apresenta um assistente para triagem de problemas de TI. A pessoa descreve a dificuldade e o fluxo usa um modelo de IA para organizar a solicitação e apoiar a abertura de chamados com prioridade e departamento.
+Aplicação Streamlit que apresenta um assistente para triagem de problemas de TI. A pessoa descreve a dificuldade e o fluxo usa um modelo de IA para organizar a solicitação e apoiar a simulação local de chamados com prioridade e departamento.
 
 ## Problema e proposta
 
@@ -37,7 +37,7 @@ Solicitações de suporte chegam com descrições diferentes e, muitas vezes, se
 ## Recursos identificados
 
 - Interface de chat para relatar problemas.
-- Fluxo de abertura de chamados.
+- Fluxo de simulação local de chamados.
 - Classificação de prioridade e departamento.
 - Histórico de conversa na interface.
 - Painel com informações de uso do modelo.
@@ -66,3 +66,5 @@ As credenciais do provedor devem ser configuradas por variáveis de ambiente ou 
 - Criação de uma interface conversacional para um fluxo de suporte.
 - Estruturação de informações de chamados.
 - Integração de uma aplicação Python com um serviço de IA.
+
+Ambiente de referência Windows com Python 3.12. Instale com python -m pip install --require-hashes -r requirements.txt. A lista direta fica em requirements.in. Antes de publicar em outra plataforma, gere e confira o arquivo de versões nesse destino.

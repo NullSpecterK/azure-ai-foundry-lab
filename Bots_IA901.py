@@ -14,15 +14,15 @@ from openai import OpenAI
 # ==========================================
 st.set_page_config(page_title="HelpDesk de TI", page_icon="🖥️", layout="wide")
 
-def abrir_chamado_ti(descricao, prioridade, departamento):
+def simular_chamado_ti(descricao, prioridade, departamento):
     """Simula a abertura de um chamado no sistema da empresa."""
-    numero_ticket = f"INC-{st.session_state.interaction_count * 100}"
-    st.toast(f"Chamado {numero_ticket} aberto com sucesso no sistema!", icon="✅")
-    return json.dumps({"status": "sucesso", "numero_ticket": numero_ticket})
+    numero_ticket = f"SIM-{st.session_state.interaction_count * 100}"
+    st.toast(f"Simulação {numero_ticket} concluída. Nenhum chamado foi enviado.", icon="✅")
+    return json.dumps({"status": "simulação local", "numero_ticket": numero_ticket})
 
 def limpar_conversa():
     st.session_state.messages = [
-        {"role": "system", "content": "Você é o Bot Supervisor de TI da Contoso Corp. Avalie o problema do usuário. Se for hardware/software, use a ferramenta de abrir chamado. Para outros problemas, oriente educadamente."}
+        {"role": "system", "content": "Você é o Bot Supervisor de TI da Contoso Corp. Avalie o problema do usuário. Se for hardware/software, use a ferramenta de simular chamado. Nunca informe que um chamado real foi aberto. Para outros problemas, oriente educadamente."}
     ]
     st.session_state.token_history = []
     st.session_state.interaction_count = 0
@@ -55,8 +55,8 @@ ferramentas = [
     {
         "type": "function",
         "function": {
-            "name": "abrir_chamado_ti",
-            "description": "Abre um ticket de suporte técnico para problemas de TI.",
+            "name": "simular_chamado_ti",
+            "description": "Simula localmente um ticket de suporte técnico para problemas de TI.",
             "parameters": {
                 "type": "object",
                 "properties": {
@@ -99,7 +99,7 @@ with st.sidebar:
 # 5. Interface Principal do Chat
 # ==========================================
 st.title("🤖 Bot Supervisor de TI")
-st.markdown("Relate seu problema. Eu avaliarei e, se necessário, abrirei um chamado automaticamente.")
+st.markdown("Relate seu problema. Eu avaliarei e, se necessário, vou simular um chamado localmente. Nenhuma solicitação será enviada ao suporte.")
 
 for msg in st.session_state.messages:
     if msg["role"] == "user":
@@ -123,52 +123,13 @@ if prompt:
     with st.chat_message("assistant"):
         with st.spinner("Analisando e decidindo ação..."):
             
-            # Primeira chamada à API
-            resposta = client.chat.completions.create(
-                model=deployment_name,
-                messages=st.session_state.messages,
-                tools=ferramentas,
-                tool_choice="auto"
+            from simulation import respond
+            texto, tokens_nesta_rodada = respond(
+                client, deployment_name, st.session_state.messages, ferramentas, simular_chamado_ti
             )
-            
-            mensagem_ia = resposta.choices[0].message
-            tokens_nesta_rodada += resposta.usage.total_tokens
-            
-            # Converte a mensagem para dict para armazenar perfeitamente no session_state
-            st.session_state.messages.append(mensagem_ia.model_dump(exclude_none=True))
-            
-            # Verifica se a IA decidiu usar a ferramenta
-            if mensagem_ia.tool_calls:
-                for tool_call in mensagem_ia.tool_calls:
-                    if tool_call.function.name == "abrir_chamado_ti":
-                        args = json.loads(tool_call.function.arguments)
-                        
-                        # Executa a nossa função em Python local
-                        resultado = abrir_chamado_ti(args.get("descricao"), args.get("prioridade"), args.get("departamento"))
-                        
-                        # Devolve o resultado para o histórico da IA
-                        st.session_state.messages.append({
-                            "role": "tool",
-                            "tool_call_id": tool_call.id,
-                            "name": tool_call.function.name,
-                            "content": resultado
-                        })
-                
-                # Segunda chamada à API para a IA interpretar o resultado da ferramenta
-                resposta_final = client.chat.completions.create(
-                    model=deployment_name,
-                    messages=st.session_state.messages
-                )
-                
-                texto_final = resposta_final.choices[0].message.content
-                tokens_nesta_rodada += resposta_final.usage.total_tokens
-                st.session_state.messages.append({"role": "assistant", "content": texto_final})
-                st.markdown(texto_final)
-                
-            else:
-                # Caso a IA não tenha precisado usar ferramentas (ex: dúvidas gerais)
-                st.markdown(mensagem_ia.content)
-    
+            st.session_state.messages.append({"role": "assistant", "content": texto})
+            st.markdown(texto)
+
     # Atualiza as métricas e força o redesenho da tela
     st.session_state.total_tokens += tokens_nesta_rodada
     st.session_state.token_history.append({
