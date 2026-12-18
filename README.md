@@ -66,3 +66,5 @@ As credenciais do provedor devem ser configuradas por variáveis de ambiente ou 
 - Criação de uma interface conversacional para um fluxo de suporte.
 - Estruturação de informações de chamados.
 - Integração de uma aplicação Python com um serviço de IA.
+
+Ambiente de referência Windows com Python 3.12. Instale com python -m pip install --require-hashes -r requirements.txt. A lista direta fica em requirements.in. Antes de publicar em outra plataforma, gere e confira o arquivo de versões nesse destino.
